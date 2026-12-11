@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Session expired · DC Foods{% endblock %}
+{% block content %}
+<section class="error-page">
+  <p class="eyebrow">SECURITY CHECK</p>
+  <h1>Your session needs a refresh.</h1>
+  <p>{{ reason }} Reload the page and try again.</p>
+  <a class="button button-dark" href="{{ url_for('public.menu') }}">Return to menu</a>
+</section>
+{% endblock %}

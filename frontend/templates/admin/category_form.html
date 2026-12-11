@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ page_title }} · DC Foods Admin{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="sidebar-label">ORGANIZE THE MENU</p><h1>{{ page_title }}</h1><p class="page-subtitle">Give customers a clear path to their favourites.</p></div>
+  <a class="admin-button button-secondary" href="{{ url_for('admin.categories') }}">← Back to categories</a>
+</div>
+<form method="post" class="panel category-form">
+  {{ form.hidden_tag() }}
+  <div class="form-field">
+    {{ form.name.label }}
+    {{ form.name(placeholder="e.g. Fresh juices", required=true, maxlength="80") }}
+    {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+  </div>
+  <div class="form-field">
+    {{ form.description.label }}
+    {{ form.description(placeholder="Optional note, e.g. add-on prices", maxlength="240") }}
+    {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+  </div>
+  <button class="admin-button button-primary" type="submit">Save category →</button>
+</form>
+{% endblock %}

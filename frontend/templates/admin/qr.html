@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}Menu QR code · DC Foods Admin{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="sidebar-label">ONE SCAN TO SOMETHING DELICIOUS</p><h1>Your menu QR code</h1><p class="page-subtitle">This code always opens your public menu. Menu edits won’t change its destination.</p></div>
+</div>
+<section class="qr-layout">
+  <div class="panel qr-card">
+    <div class="qr-frame"><img src="{{ url_for('admin.qr_image') }}" alt="QR code for the DC Foods public menu"></div>
+    <p class="qr-caption">SCAN · EXPLORE · ENJOY</p>
+  </div>
+  <div class="panel qr-info">
+    <p class="sidebar-label">YOUR PUBLIC MENU LINK</p>
+    <h2>Ready to share.</h2>
+    <p>Print this code for your tables, takeaway bags, or storefront. Guests can scan it with their phone camera to open the latest menu.</p>
+    <div class="url-box">{{ menu_url }}</div>
+    <a class="admin-button button-primary" href="{{ url_for('admin.download_qr_code') }}">Download QR code <span aria-hidden="true">↓</span></a>
+    {% if not config.PUBLIC_MENU_URL %}
+      <p class="form-hint">For a deployed site, set <code>PUBLIC_MENU_URL</code> in your environment to its permanent public address before printing.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181512">
+  <title>Admin sign in · DC Foods</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/dc-foods-mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">
+  <a class="login-public-link" href="{{ url_for('public.menu') }}">← Back to customer menu</a>
+  <main class="login-card">
+    <img class="login-logo" src="{{ url_for('static', filename='images/dc-foods-mark.svg') }}" alt="" width="60" height="60">
+    <p class="sidebar-label">DC FOODS · MENU STUDIO</p>
+    <h1>Welcome back.</h1>
+    <p class="login-subtitle">Sign in to keep your menu fresh.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}<div class="admin-flash flash-{{ category }}">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="post" class="form-stack">
+      {{ form.hidden_tag() }}
+      <label for="{{ form.username.id }}">Username</label>
+      {{ form.username(autocomplete="username", placeholder="Your admin username", required=true) }}
+      {% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      <label for="{{ form.password.id }}">Password</label>
+      {{ form.password(autocomplete="current-password", placeholder="Your password", required=true) }}
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      <label class="checkbox-label">{{ form.remember() }} Keep me signed in</label>
+      {{ form.submit(class="admin-button button-primary login-submit") }}
+    </form>
+    <p class="login-footnote">Private admin access only. Menu visitors cannot change restaurant data.</p>
+  </main>
+</body>
+</html>

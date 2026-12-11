@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Menu items · DC Foods Admin{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="sidebar-label">YOUR DISHES AND DRINKS</p><h1>Menu items</h1><p class="page-subtitle">Update prices, images and availability in one place.</p></div>
+  <a class="admin-button button-primary" href="{{ url_for('admin.create_item') }}">＋ Add menu item</a>
+</div>
+<section class="panel items-panel">
+  <form class="filter-bar" method="get" action="{{ url_for('admin.items') }}">
+    <label class="admin-search"><span class="sr-only">Search items</span><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ search }}" placeholder="Search items or categories"></label>
+    <label class="sr-only" for="availability-filter">Filter by availability</label>
+    <select name="availability" id="availability-filter">
+      <option value="">All availability</option>
+      <option value="available" {% if availability == 'available' %}selected{% endif %}>Available</option>
+      <option value="over" {% if availability == 'over' %}selected{% endif %}>Over</option>
+    </select>
+    <button class="admin-button button-secondary" type="submit">Filter</button>
+    {% if search or availability %}<a class="clear-filter" href="{{ url_for('admin.items') }}">Clear</a>{% endif %}
+  </form>
+  <div class="item-list">
+    {% for item in items %}
+      <article class="admin-item-row">
+        <div class="admin-item-image"><img src="{{ food_image_url(item) }}" alt="" loading="lazy"></div>
+        <div class="admin-item-main">
+          <strong>{{ item.name }}</strong><span>{{ item.category.name }}{% if item.dietary_type %} · {{ "Veg" if item.dietary_type == "veg" else "Non-veg" }}{% endif %}</span>
+        </div>
+        <span class="admin-item-price">{{ item.formatted_price }}</span>
+        <span class="status-pill {% if item.is_available %}status-available{% else %}status-over{% endif %}">{{ "AVAILABLE" if item.is_available else "OVER" }}</span>
+        <form method="post" action="{{ url_for('admin.toggle_availability', item_id=item.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="status-action" type="submit" aria-label="Mark {{ item.name }} {{ 'over' if item.is_available else 'available' }}">{{ "Mark over" if item.is_available else "Mark available" }}</button>
+        </form>
+        <a class="row-edit" href="{{ url_for('admin.edit_item', item_id=item.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('admin.delete_item', item_id=item.id) }}" data-confirm="Delete {{ item.name }}? This cannot be undone.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="row-delete" type="submit">Delete</button>
+        </form>
+      </article>
+    {% else %}
+      <div class="empty-state"><p>No items matched that search.</p><a href="{{ url_for('admin.create_item') }}">Add a menu item</a></div>
+    {% endfor %}
+  </div>
+  <div class="list-footer">{{ items|length }} item{{ "" if items|length == 1 else "s" }} shown</div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

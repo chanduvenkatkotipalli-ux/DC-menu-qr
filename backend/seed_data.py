@@ -1,0 +1,263 @@
+MENU_DATA = [
+    {
+        "key": "maggies",
+        "name": "Maggies",
+        "description": "",
+        "items": [
+            ("Veg Fried Maggie", 50, "veg"),
+            ("Veg Cheese Maggie", 60, "veg"),
+            ("Chicken Fried Maggie", 80, "nonveg"),
+            ("Chicken Cheese Maggie", 90, "nonveg"),
+        ],
+    },
+    {
+        "key": "burgers",
+        "name": "Burgers",
+        "description": "",
+        "items": [
+            ("Aloo Tikki Burger", 80, "veg"),
+            ("Crispy Veg Burger", 100, "veg"),
+            ("Crispy Veg Burger", 120, "veg"),
+            ("Paneer Tikka Burger", 120, "veg"),
+            ("BBQ Mushroom Burger", 130, "veg"),
+            ("Egg Burger", 80, "nonveg"),
+            ("Chicken Burger", 90, "nonveg"),
+            ("BBQ Chicken Burger", 120, "nonveg"),
+            ("Chicken Tikka Burger", 140, "nonveg"),
+            ("Crispy Chicken Burger", 140, "nonveg"),
+        ],
+    },
+    {
+        "key": "sandwich",
+        "name": "Sandwich",
+        "description": "",
+        "items": [
+            ("Aloo Tikki Sandwich", 90, "veg"),
+            ("BBQ Mushroom Sandwich", 100, "veg"),
+            ("Mint Corn Sandwich", 100, "veg"),
+            ("Paneer Tikka Sandwich", 130, "veg"),
+            ("Veg Crispy Sandwich", 130, "veg"),
+            ("Egg Sandwich", 90, "nonveg"),
+            ("Chicken Sandwich", 100, "nonveg"),
+            ("Chicken BBQ Sandwich", 120, "nonveg"),
+            ("Chicken Tikka Sandwich", 130, "nonveg"),
+            ("Crispy Chicken Sandwich", 150, "nonveg"),
+        ],
+    },
+    {
+        "key": "milk-shakes",
+        "name": "Milk Shakes",
+        "description": "",
+        "items": [
+            ("Vanilla", 60, None),
+            ("Strawberry", 70, None),
+            ("Blackcurrant", 80, None),
+            ("Chocolate", 90, None),
+            ("Butterscotch", 70, None),
+            ("Oreo", 90, None),
+            ("KitKat", 90, None),
+            ("Dry Fruit", 100, None),
+        ],
+    },
+    {
+        "key": "ramens",
+        "name": "Ramens",
+        "description": "",
+        "items": [("Veg Ramen", 100, "veg"), ("Chicken Ramen", 130, "nonveg")],
+    },
+    {
+        "key": "pastas",
+        "name": "Pastas",
+        "description": "",
+        "items": [
+            ("Alfredo Pasta (White)", 80, "veg"),
+            ("Spanish Tomato Veg (Red)", 90, "veg"),
+            ("Veg Pesto Pasta (Green)", 100, "veg"),
+            ("Chicken Alfredo Pasta", 100, "nonveg"),
+            ("Chicken Spanish Tomato Pasta", 110, "nonveg"),
+            ("Chicken Pesto Pasta", 120, "nonveg"),
+        ],
+    },
+    {
+        "key": "pizzas",
+        "name": "Pizzas",
+        "description": "Extras: Extra Cheese ₹20 · Extra Topping ₹20 · Extra Large Size ₹50",
+        "items": [
+            ("Mr. Potato Pizza", 90, "veg"),
+            ("Margarita Pizza", 80, "veg"),
+            ("Veggie Masala Pizza", 100, "veg"),
+            ("Tom and Jerry Pizza", 100, "veg"),
+            ("Veg Lover Pizza", 130, "veg"),
+            ("Veg Supreme Pizza", 180, "veg"),
+            ("Paneer Tikka Pizza", 180, "veg"),
+            ("BBQ Mushroom Pizza", 130, "veg"),
+            ("Chicken Pizza", 100, "nonveg"),
+            ("Chicken Masala Pizza", 120, "nonveg"),
+            ("Chicken Salami and Sausage Pizza", 130, "nonveg"),
+            ("Ironman Pizza", 120, "nonveg"),
+            ("Mint Corn Pizza", 140, "veg"),
+            ("Crispy Chicken Pizza", 150, "nonveg"),
+            ("BBQ Chicken Pizza", 140, "nonveg"),
+            ("Chicken Tikka Pizza", 150, "nonveg"),
+            ("Triple Chicken Pizza", 200, "nonveg"),
+        ],
+    },
+    {
+        "key": "mocktails",
+        "name": "Mocktails",
+        "description": "",
+        "items": [
+            ("Blue Curacao", 50, None),
+            ("Blackcurrant", 50, None),
+            ("Green Apple", 50, None),
+            ("Orange Mocktail", 50, None),
+            ("Kiwi Mojito Mocktail", 70, None),
+        ],
+    },
+    {
+        "key": "soups",
+        "name": "Soups",
+        "description": "",
+        "items": [
+            ("Veg Corn Soup", 30, "veg"),
+            ("Veg Manchow Soup", 40, "veg"),
+            ("Hot & Sour", 40, "veg"),
+            ("Chicken Corn Soup", 40, "nonveg"),
+            ("Chicken Manchow Soup", 50, "nonveg"),
+            ("Chicken Hot & Sour", 50, "nonveg"),
+        ],
+    },
+    {
+        "key": "starters",
+        "name": "Starters",
+        "description": "",
+        "items": [
+            ("Veg Manchuria", 90, "veg"),
+            ("Crispy Corn", 120, "veg"),
+            ("Baby Corn Manchuria", 130, "veg"),
+            ("Mushroom Manchuria", 130, "veg"),
+            ("Gobi Manchurian", 120, "veg"),
+            ("Paneer Manchuria", 150, "veg"),
+            ("Chilli Baby Corn", 150, "veg"),
+            ("Chilli Mushroom", 150, "veg"),
+            ("Paneer 65", 170, "veg"),
+            ("Chilli Paneer", 170, "veg"),
+            ("Crispy Baby Corn", 160, "veg"),
+            ("Paneer Pakoda", 200, "veg"),
+            ("Chicken Joint", 70, "nonveg"),
+            ("Chicken Manchurian", 130, "nonveg"),
+            ("Chilli Chicken", 140, "nonveg"),
+            ("Chicken 65", 150, "nonveg"),
+            ("Chicken Lollipop (4 pcs)", 160, "nonveg"),
+            ("Chicken Wings (5 pcs)", 160, "nonveg"),
+            ("Egg Chilli", 90, "nonveg"),
+            ("Chicken Pakoda", 90, "nonveg"),
+            ("Dragon Chicken", 180, "nonveg"),
+            ("Chicken 555", 170, "nonveg"),
+            ("Chicken Majestic", 190, "nonveg"),
+            ("Apollo Fish", 190, "nonveg"),
+        ],
+    },
+    {
+        "key": "rolls",
+        "name": "Rolls",
+        "description": "",
+        "items": [
+            ("Veg Aloo Tikki Roll", 30, "veg"),
+            ("Manchuria Roll", 40, "veg"),
+            ("Paneer Roll", 50, "veg"),
+            ("Egg Roll", 30, "nonveg"),
+            ("Double Egg Roll", 40, "nonveg"),
+            ("Chicken Roll", 50, "nonveg"),
+            ("Chicken Tikka Roll", 60, "nonveg"),
+            ("Double Egg Chicken Roll", 70, "nonveg"),
+        ],
+    },
+    {
+        "key": "noodles",
+        "name": "Noodles",
+        "description": "",
+        "items": [
+            ("Veg Noodles", 60, "veg"),
+            ("Veg Sezwan", 70, "veg"),
+            ("Veg Manchurian Noodles", 90, "veg"),
+            ("Paneer Noodles", 120, "veg"),
+            ("Egg Noodles", 70, "nonveg"),
+            ("Chicken Noodles", 90, "nonveg"),
+            ("Chicken Sezwan Noodle", 110, "nonveg"),
+            ("Prawn Noodles", 140, "nonveg"),
+        ],
+    },
+    {
+        "key": "fried-rice",
+        "name": "Fried Rice",
+        "description": "",
+        "items": [
+            ("Veg Fried Rice", 110, "veg"),
+            ("Veg Sezwan Fried Rice", 120, "veg"),
+            ("Veg Manchurian Fried Rice", 150, "veg"),
+            ("Paneer Fried Rice", 150, "veg"),
+            ("Mushroom Fried Rice", 150, "veg"),
+            ("Kaju Fried Rice", 140, "veg"),
+            ("Curd Rice", 50, "veg"),
+            ("Egg Fried Rice", 100, "nonveg"),
+            ("Chicken Fried Rice", 130, "nonveg"),
+            ("Chicken Sezwan Fried Rice", 150, "nonveg"),
+            ("Moghlai Fried Rice", 160, "nonveg"),
+            ("DCS Special Chicken Fried Rice", 200, "nonveg"),
+            ("Prawn Fried Rice", 180, "nonveg"),
+        ],
+    },
+    {
+        "key": "biryanis",
+        "name": "Biryanis",
+        "description": "",
+        "items": [
+            ("Veg Biryani", 99, "veg"),
+            ("DC Paneer Biryani", 200, "veg"),
+            ("Vulavacharu", 150, "veg"),
+            ("Non-Veg Dhum Biryani (Half)", 120, "nonveg"),
+            ("Non-Veg Dhum Biryani (Full)", 170, "nonveg"),
+            ("Fry Piece Biryani (Half)", 140, "nonveg"),
+            ("Fry Piece Biryani (Full)", 190, "nonveg"),
+            ("Chicken Joint Biryani", 180, "nonveg"),
+            ("Chicken Lollipop Biryani", 210, "nonveg"),
+            ("Chicken Pot Biryani", 200, "nonveg"),
+            ("Chicken Moghlai Biryani", 200, "nonveg"),
+            ("DC Special Biryani", 220, "nonveg"),
+        ],
+    },
+]
+
+
+def seed_menu(session, category_model, item_model, data):
+    added = 0
+    for category_index, category_data in enumerate(data, start=1):
+        category = category_model.query.filter_by(seed_key=category_data["key"]).first()
+        if category is None:
+            category = category_model(
+                seed_key=category_data["key"],
+                name=category_data["name"],
+                description=category_data["description"],
+                sort_order=category_index * 10,
+            )
+            session.add(category)
+            session.flush()
+        for item_index, (name, price, dietary_type) in enumerate(category_data["items"], start=1):
+            seed_key = f"{category_data['key']}-{item_index:03d}"
+            if item_model.query.filter_by(seed_key=seed_key).first() is not None:
+                continue
+            session.add(
+                item_model(
+                    seed_key=seed_key,
+                    category_id=category.id,
+                    name=name,
+                    price=price,
+                    dietary_type=dietary_type,
+                    is_available=True,
+                    sort_order=item_index * 10,
+                )
+            )
+            added += 1
+    session.commit()
+    return added

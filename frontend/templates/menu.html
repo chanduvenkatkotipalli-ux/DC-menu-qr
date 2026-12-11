@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}DC Foods · Digital Menu{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> MADE FRESH, SERVED WITH LOVE</p>
+    <h1>Good food.<br><em>Great vibes.</em></h1>
+    <p class="hero-description">Find your new favourite, made fresh at DC Foods.</p>
+    <a class="hero-link" href="#menu">Explore our menu <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-ring hero-ring-one"></div>
+    <div class="hero-ring hero-ring-two"></div>
+    <div class="hero-plate"><span>DC</span><small>FRESH · TASTY</small></div>
+    <span class="hero-spark hero-spark-one">✳</span><span class="hero-spark hero-spark-two">✦</span>
+  </div>
+</section>
+
+<section class="menu-shell" id="menu">
+  <div class="menu-heading">
+    <div>
+      <p class="eyebrow">THE DC FOODS MENU</p>
+      <h2>Something for every craving.</h2>
+    </div>
+    <label class="search-box">
+      <span class="sr-only">Search menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      <input id="menu-search" type="search" placeholder="Search the menu" autocomplete="off">
+    </label>
+  </div>
+  <nav class="category-nav" aria-label="Menu categories">
+    <a href="#menu" class="category-chip active" data-category="all">All menu</a>
+    {% for category in categories %}
+      {% if category.items %}
+        <a href="#category-{{ category.id }}" class="category-chip" data-category="{{ category.id }}">{{ category.name }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <div class="menu-sections" id="menu-sections">
+    {% for category in categories %}
+      {% set visible_items = category.items %}
+      {% if visible_items %}
+        <section class="menu-category" id="category-{{ category.id }}" data-section="{{ category.id }}">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">MADE FOR YOUR MOOD</p>
+              <h3>{{ category.name }}</h3>
+            </div>
+            {% if category.description %}
+              <p class="category-note">{{ category.description }}</p>
+            {% else %}
+              <span class="item-count">{{ visible_items|length }} items</span>
+            {% endif %}
+          </div>
+          <div class="food-grid">
+            {% for item in visible_items %}
+              <article class="food-card" data-name="{{ item.name|lower }}" data-category="{{ category.id }}">
+                <div class="food-image-wrap">
+                  <img class="food-image" src="{{ food_image_url(item) }}" alt="{{ item.name }}" loading="lazy">
+                  {% if item.dietary_type %}
+                    <span class="diet-mark diet-{{ item.dietary_type }}" title="{{ 'Vegetarian' if item.dietary_type == 'veg' else 'Non-vegetarian' }}" aria-label="{{ 'Vegetarian' if item.dietary_type == 'veg' else 'Non-vegetarian' }}"></span>
+                  {% endif %}
+                  {% if not item.is_available %}<span class="image-over">SOLD OUT</span>{% endif %}
+                </div>
+                <div class="food-card-body">
+                  <div class="food-title-row">
+                    <h4>{{ item.name }}</h4>
+                    <span class="food-price">{{ item.formatted_price }}</span>
+                  </div>
+                  {% if item.description %}<p class="food-description">{{ item.description }}</p>{% endif %}
+                  <span class="availability {% if item.is_available %}is-available{% else %}is-over{% endif %}">
+                    <span class="availability-dot"></span>{{ "AVAILABLE" if item.is_available else "OVER" }}
+                  </span>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+    <p class="no-results" id="no-results" hidden>No dishes match that search. Try another name.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/menu.js') }}" defer></script>
+{% endblock %}

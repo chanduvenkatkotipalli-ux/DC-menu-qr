@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+backend/instance/
+*.sqlite
+*.sqlite3
+.vercel

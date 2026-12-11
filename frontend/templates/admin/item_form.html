@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ page_title }} · DC Foods Admin{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="sidebar-label">MENU MANAGEMENT</p><h1>{{ page_title }}</h1><p class="page-subtitle">Small details make every visit better.</p></div>
+  <a class="admin-button button-secondary" href="{{ url_for('admin.items') }}">← Back to menu items</a>
+</div>
+<form method="post" enctype="multipart/form-data" class="editor-layout">
+  {{ form.hidden_tag() }}
+  <section class="panel editor-main">
+    <div class="panel-heading"><div><p class="sidebar-label">DISH DETAILS</p><h2>Make it yours</h2></div></div>
+    <div class="form-grid">
+      <div class="form-field full-width">
+        {{ form.name.label }}
+        {{ form.name(placeholder="e.g. Crispy Veg Burger", required=true, maxlength="120") }}
+        {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.price.label }}
+        <div class="price-input"><span>₹</span>{{ form.price(placeholder="0", min="0.01", step="0.01", required=true) }}</div>
+        {% for error in form.price.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.category_id.label }}
+        {{ form.category_id() }}
+        {% for error in form.category_id.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.dietary_type.label }}
+        {{ form.dietary_type() }}
+        {% for error in form.dietary_type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field full-width">
+        {{ form.description.label }}
+        {{ form.description(rows="3", placeholder="A short description customers will love", maxlength="300") }}
+        {% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+    </div>
+  </section>
+  <aside class="editor-aside">
+    <section class="panel image-panel">
+      <div class="panel-heading"><div><p class="sidebar-label">FOOD PHOTOGRAPHY</p><h2>Dish image</h2></div></div>
+      <div class="image-preview" id="image-preview">
+        {% if item %}<img src="{{ food_image_url(item) }}" alt="Current {{ item.name }} image" id="image-preview-tag">
+        {% else %}<div class="image-empty"><span>✦</span><small>Add a tasty photo</small></div>{% endif %}
+      </div>
+      <label class="upload-control" for="{{ form.image.id }}">Choose image</label>
+      {{ form.image(accept="image/jpeg,image/png,image/webp", id="food-image-input") }}
+      <p class="form-hint">JPG, PNG or WebP. Max 5 MB. Images are resized on upload.</p>
+      {% if item and item.image_filename %}
+        <label class="checkbox-label remove-image">{{ form.remove_image() }} Remove current image</label>
+      {% endif %}
+    </section>
+    <section class="panel availability-panel">
+      <div><strong>Available to customers</strong><small>Toggle this off when the item is over.</small></div>
+      <label class="switch">{{ form.is_available() }}<span></span></label>
+    </section>
+    <button class="admin-button button-primary save-button" type="submit">Save menu item <span aria-hidden="true">→</span></button>
+  </aside>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

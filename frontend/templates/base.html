@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201a16">
+  <meta name="description" content="Explore the freshly prepared menu at DC Foods.">
+  <title>{% block title %}{{ restaurant_name }} · Fresh food, good mood{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/dc-foods-mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('public.menu') }}" aria-label="{{ restaurant_name }} home">
+      <img src="{{ url_for('static', filename='images/dc-foods-mark.svg') }}" alt="" width="44" height="44">
+      <span><strong>DC Foods</strong><small>Eat · Bite · Repeat</small></span>
+    </a>
+    <a class="header-admin-link" href="{{ url_for('admin.login') }}">Admin</a>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <span>DC Foods</span>
+    <span>Fresh food, good mood.</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
