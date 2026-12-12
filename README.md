@@ -75,9 +75,24 @@ requirements.txt
 
 ## QR code and deployment
 
-Set `PUBLIC_MENU_URL` in `.env` to the permanent HTTPS URL customers will open, for example `https://menu.example.com/`. The QR code encodes that exact URL and does not change when menu content changes. For local development, the admin QR screen uses the current host URL; a localhost QR is not usable by customers on other devices.
+Set `PUBLIC_MENU_URL` in `.env` to the permanent HTTPS URL customers will open, for example `https://menu.example.com/`. The QR code encodes that exact URL and does not change when menu content changes. For local development, the admin QR screen uses the current host URL; a localhost QR is not usable by customers on other devices. On Vercel, `PUBLIC_MENU_URL` may be omitted and the configured `VERCEL_URL` is used as a fallback.
 
-When deployed behind HTTPS, configure `COOKIE_SECURE=true`, use a long random `SECRET_KEY`, and set the database connection string in `DATABASE_URL`. Set `UPLOAD_FOLDER` to durable storage if the deployment platform has an ephemeral filesystem. Back up the database and uploaded images together.
+When deployed behind HTTPS, configure `COOKIE_SECURE=true`, use a long random `SECRET_KEY`, and set the database connection string in `DATABASE_URL`. If no database service is configured, Vercel uses temporary SQLite under `/tmp`; the public menu and seed data work, but admin edits and uploaded images may disappear after cold starts or deployments. For a production menu that must preserve edits, set `DATABASE_URL` to a PostgreSQL URL (Neon, Supabase, or a similar provider), or to another SQLAlchemy-supported database. Set `UPLOAD_FOLDER` to durable storage if the deployment platform has an ephemeral filesystem. Back up the database and uploaded images together.
+
+### Connect a Supabase database
+
+1. In the Supabase project dashboard, open **Connect** and copy a PostgreSQL connection URI. Use the supplied pooler URI if your network or deployment platform cannot connect directly. This app needs the **database connection URI**, not a Supabase anon key or service-role key.
+2. Put the URI in the root `.env` file as `DATABASE_URL=...` (replace the empty value in `.env.example` when creating `.env`). Keep `.env` private; it is ignored by Git. The URI should include `sslmode=require` if Supabase's connection details specify it.
+   The default PostgreSQL driver is `psycopg`. If it is unavailable in a local environment, set `POSTGRES_DRIVER=pg8000`. Keep SSL certificate verification enabled; only set `POSTGRES_SSL_VERIFY=false` for local development behind a TLS-inspecting proxy, never in deployment.
+3. From the project root, initialize the Supabase tables and create your admin account:
+
+   ```powershell
+   flask --app run.py init-db
+   flask --app run.py seed-menu
+   flask --app run.py create-admin
+   ```
+
+   The last command securely prompts for an admin username and password. It writes the account to the database selected by `DATABASE_URL`; no admin credentials need to be added to source code. For Vercel, set the same `DATABASE_URL` and a persistent `SECRET_KEY` in the project's environment variables, then run `create-admin` locally with that same database URL before signing in.
 
 ## Menu data and edits
 

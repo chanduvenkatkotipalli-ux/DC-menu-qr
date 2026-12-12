@@ -6,3 +6,5 @@ WTForms>=3.3,<4.0
 Pillow>=10.0,<12.0
 python-dotenv>=1.0,<2.0
 qrcode[pil]>=7.4,<9.0
+psycopg[binary]>=3.2,<4.0
+pg8000>=1.31,<2.0

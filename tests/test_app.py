@@ -1,11 +1,14 @@
 from io import BytesIO
 from pathlib import Path
+import os
+import ssl
 import tempfile
 import unittest
 
 from PIL import Image
 
 from backend import create_app
+from backend.config import _database_uri, _postgres_ssl_context, _public_menu_url
 from backend.extensions import db
 from backend.models import Admin, Category, FoodItem
 from backend.seed_data import MENU_DATA, seed_menu
@@ -74,10 +77,31 @@ class DigitalMenuTests(unittest.TestCase):
         response = self.client.get("/admin/items")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/admin/login", response.headers["Location"])
-        response = self.client.post("/admin/items/1/delete")
-        self.assertEqual(response.status_code, 302)
         with self.app.app_context():
+            item = db.session.scalar(db.select(FoodItem))
+            category = db.session.scalar(db.select(Category))
+            item_id = item.id
+            category_id = category.id
+            original_name = item.name
             self.assertEqual(db.session.query(FoodItem).count(), sum(len(c["items"]) for c in MENU_DATA))
+        mutation_requests = (
+            ("/admin/items/new", {"name": "Unauthorized Dish"}),
+            (f"/admin/items/{item_id}/edit", {"name": "Unauthorized Edit"}),
+            (f"/admin/items/{item_id}/delete", {}),
+            (f"/admin/items/{item_id}/availability", {}),
+            ("/admin/categories/new", {"name": "Unauthorized Category"}),
+            (f"/admin/categories/{category_id}/edit", {"name": "Unauthorized Category Edit"}),
+            (f"/admin/categories/{category_id}/delete", {}),
+        )
+        for path, data in mutation_requests:
+            with self.subTest(path=path):
+                response = self.client.post(path, data=data)
+                self.assertEqual(response.status_code, 302)
+                self.assertIn("/admin/login", response.headers["Location"])
+        with self.app.app_context():
+            item = db.session.get(FoodItem, item_id)
+            self.assertEqual(item.name, original_name)
+            self.assertEqual(db.session.query(Category).count(), len(MENU_DATA))
 
     def test_admin_can_toggle_availability_and_customer_sees_latest_state(self):
         self._login()
@@ -220,6 +244,51 @@ class DigitalMenuTests(unittest.TestCase):
         self.assertEqual(image.mimetype, "image/png")
         self.assertEqual(download.status_code, 200)
         self.assertIn("attachment", download.headers["Content-Disposition"])
+
+
+class DeploymentConfigTests(unittest.TestCase):
+    def test_postgres_urls_are_normalized_for_sqlalchemy(self):
+        from unittest.mock import patch
+
+        with patch.dict("os.environ", {"DATABASE_URL": "postgres://user:pass@host/db"}, clear=False):
+            self.assertEqual(
+                _database_uri(),
+                "postgresql+psycopg://user:pass@host/db",
+            )
+
+    def test_vercel_public_url_falls_back_to_deployment_host(self):
+        from unittest.mock import patch
+
+        with patch.dict(
+            "os.environ",
+            {"PUBLIC_MENU_URL": "", "VERCEL_URL": "dc-menu.example.vercel.app"},
+            clear=False,
+        ):
+            self.assertEqual(_public_menu_url(), "https://dc-menu.example.vercel.app")
+
+    def test_pg8000_ssl_verification_is_enabled_unless_local_override_is_explicit(self):
+        from unittest.mock import patch
+
+        with patch.dict(
+            os.environ, {"POSTGRES_SSL_VERIFY": "", "VERCEL": ""}, clear=False
+        ):
+            context = _postgres_ssl_context()
+            self.assertTrue(context.check_hostname)
+            self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+
+        with patch.dict(
+            os.environ, {"POSTGRES_SSL_VERIFY": "false", "VERCEL": "1"}, clear=False
+        ):
+            context = _postgres_ssl_context()
+            self.assertTrue(context.check_hostname)
+            self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+
+        with patch.dict(
+            os.environ, {"POSTGRES_SSL_VERIFY": "false", "VERCEL": ""}, clear=False
+        ):
+            context = _postgres_ssl_context()
+            self.assertFalse(context.check_hostname)
+            self.assertEqual(context.verify_mode, ssl.CERT_NONE)
 
 
 class CsrfTests(unittest.TestCase):
