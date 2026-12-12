@@ -80,18 +80,23 @@ class DigitalMenuTests(unittest.TestCase):
         self.assertIn(b"Photos provided by Wikimedia Commons", response.data)
         self.assertIn(b"creativecommons.org/licenses/", response.data)
 
-    def test_paneer_65_without_a_verified_photo_uses_the_placeholder(self):
+    def test_items_without_a_people_free_photo_use_the_placeholder(self):
+        seed_keys = ("starters-009", "milk-shakes-008")
         with self.app.app_context():
-            item = db.session.scalar(
-                db.select(FoodItem).where(FoodItem.seed_key == "starters-009")
-            )
-            item_id = item.id
-            self.assertNotIn(item.seed_key, self.app.config["MENU_IMAGE_CREDITS"])
+            item_ids = {}
+            for seed_key in seed_keys:
+                item = db.session.scalar(
+                    db.select(FoodItem).where(FoodItem.seed_key == seed_key)
+                )
+                item_ids[seed_key] = item.id
+                self.assertNotIn(seed_key, self.app.config["MENU_IMAGE_CREDITS"])
         response = self.client.get("/")
-        self.assertIn(f"/food-image/{item_id}.svg".encode(), response.data)
-        image_response = self.client.get(f"/food-image/{item_id}.svg")
-        self.assertEqual(image_response.status_code, 200)
-        self.assertEqual(image_response.mimetype, "image/svg+xml")
+        for item_id in item_ids.values():
+            with self.subTest(item_id=item_id):
+                self.assertIn(f"/food-image/{item_id}.svg".encode(), response.data)
+                image_response = self.client.get(f"/food-image/{item_id}.svg")
+                self.assertEqual(image_response.status_code, 200)
+                self.assertEqual(image_response.mimetype, "image/svg+xml")
 
     def test_customer_cannot_open_admin_data_routes(self):
         response = self.client.get("/admin/items")

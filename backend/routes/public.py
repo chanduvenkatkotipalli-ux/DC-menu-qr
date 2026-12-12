@@ -42,9 +42,9 @@ def placeholder_image(item_id):
       <rect width="640" height="420" rx="26" fill="url(#bg)"/>
       <circle cx="320" cy="170" r="96" fill="none" stroke="#f6d69d" stroke-width="8" opacity=".8"/>
       <circle cx="320" cy="170" r="72" fill="none" stroke="#f6d69d" stroke-width="3" opacity=".7"/>
-      <path d="M288 185c20-48 54-48 72 0-5 25-18 40-36 40s-31-15-36-40Z" fill="#f6d69d" opacity=".85"/>
-      <circle cx="307" cy="169" r="5" fill="#74472d"/><circle cx="333" cy="169" r="5" fill="#74472d"/>
-      <path d="M307 190q13 12 26 0" fill="none" stroke="#74472d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M254 178h132c-5 34-31 56-66 56s-61-22-66-56Z" fill="#f6d69d" opacity=".85"/>
+      <path d="M254 178h132" fill="none" stroke="#fff9ee" stroke-width="5" stroke-linecap="round"/>
+      <path d="M286 150c-12-12 12-18 0-30m34 30c-12-12 12-18 0-30m34 30c-12-12 12-18 0-30" fill="none" stroke="#f6d69d" stroke-width="5" stroke-linecap="round" opacity=".8"/>
       <text x="320" y="316" text-anchor="middle" fill="#fff9ee" font-family="Arial,sans-serif" font-size="25" font-weight="700">{safe_name}</text>
       <text x="320" y="354" text-anchor="middle" fill="#f6d69d" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">{safe_category.upper()}</text>
     </svg>"""

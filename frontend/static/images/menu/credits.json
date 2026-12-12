@@ -453,7 +453,7 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Schezwan_Prawn_Noodles.jpg",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "Resized and converted to JPEG for display."
+    "changes": "Cropped to focus on the dish and exclude the background, resized and converted to JPEG for display."
   },
   "fried-rice-001": {
     "path": "images/menu/fried_rice/veg_fried_rice.jpg",
@@ -477,7 +477,7 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Aloo_tikki_burger_(homemade).jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
+    "changes": "Cropped to the food-only panel to exclude people, resized and converted to JPEG for display."
   },
   "burgers-003": {
     "path": "images/menu/burgers/crispy_veg_burger_second_listing.jpg",
@@ -633,7 +633,7 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Oreo_milkshake_-_Creperie_Doux_Sourire_2025-05-03.jpg",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "Resized and converted to JPEG for display."
+    "changes": "Cropped to the drink to exclude people in the background, resized and converted to JPEG for display."
   },
   "milk-shakes-007": {
     "path": "images/menu/milk_shakes/kitkat_milkshake.jpg",
@@ -643,18 +643,6 @@
     "artist": "Prerna Jaddwani",
     "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:Prernaj89&action=edit&redlink=1",
     "source_url": "https://commons.wikimedia.org/wiki/File:Kit_kat_milkshake.JPG",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
-  },
-  "milk-shakes-008": {
-    "path": "images/menu/milk_shakes/dry_fruit_milkshake.jpg",
-    "category": "Milk Shakes",
-    "item": "Dry Fruit",
-    "title": "Dry fruit milkshake topped with sliced almonds in a glass mug in KPHB, Hyderabad, India.jpg",
-    "artist": "Dev Jadiya",
-    "artist_url": "https://commons.wikimedia.org/wiki/User:Dev_Jadiya",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Dry_fruit_milkshake_topped_with_sliced_almonds_in_a_glass_mug_in_KPHB,_Hyderabad,_India.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "Resized and converted to JPEG for display."
