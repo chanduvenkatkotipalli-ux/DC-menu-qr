@@ -188,6 +188,29 @@ class DigitalMenuTests(unittest.TestCase):
             self.assertEqual(item.price, 88)
             self.assertFalse(item.is_available)
 
+    def test_admin_password_reset_uses_hidden_prompt_and_hashes_new_password(self):
+        new_password = "another-secure-test-password"
+        result = self.app.test_cli_runner().invoke(
+            args=["reset-admin-password"],
+            input=f"manager\n{new_password}\n{new_password}\n",
+        )
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertNotIn(new_password, result.output)
+        with self.app.app_context():
+            admin = Admin.query.filter_by(username="manager").one()
+            self.assertTrue(admin.check_password(new_password))
+            self.assertFalse(admin.check_password("a-secure-test-password"))
+
+    def test_admin_password_reset_rejects_short_password(self):
+        result = self.app.test_cli_runner().invoke(
+            args=["reset-admin-password"],
+            input="manager\nshort\nshort\n",
+        )
+        self.assertNotEqual(result.exit_code, 0)
+        with self.app.app_context():
+            admin = Admin.query.filter_by(username="manager").one()
+            self.assertTrue(admin.check_password("a-secure-test-password"))
+
     def test_food_image_upload_replace_and_remove(self):
         self._login()
         with self.app.app_context():

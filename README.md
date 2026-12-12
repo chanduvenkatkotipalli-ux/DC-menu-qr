@@ -65,6 +65,8 @@ requirements.txt
 
    `create-admin` securely prompts for a username and password (minimum 12 characters). No default admin account or password is shipped.
 
+   To rotate an existing administrator password, run `flask --app run.py reset-admin-password`. The command prompts for the username and accepts the new password without echoing it.
+
 5. Start the server:
 
    ```powershell

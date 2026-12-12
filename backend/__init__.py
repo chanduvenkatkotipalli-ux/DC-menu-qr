@@ -94,6 +94,25 @@ def create_app(config_object=Config):
         db.session.commit()
         click.echo(f"Administrator '{username}' created.")
 
+    @app.cli.command("reset-admin-password")
+    def reset_admin_password_command():
+        """Reset an existing administrator password interactively."""
+        db.create_all()
+        username = click.prompt("Admin username").strip()
+        if not username:
+            raise click.ClickException("Username is required.")
+        admin = Admin.query.filter_by(username=username).first()
+        if admin is None:
+            raise click.ClickException(f"Administrator '{username}' was not found.")
+        password = click.prompt(
+            "New admin password", hide_input=True, confirmation_prompt=True
+        )
+        if len(password) < 12:
+            raise click.ClickException("Password must contain at least 12 characters.")
+        admin.set_password(password)
+        db.session.commit()
+        click.echo(f"Password updated for administrator '{username}'.")
+
     @app.cli.command("check-menu-seed")
     @with_appcontext
     def check_menu_seed_command():
