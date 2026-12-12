@@ -87,8 +87,17 @@ button, input { font: inherit; }
 .is-available { color: var(--green); }
 .is-over { color: var(--red); }
 .no-results { padding: 55px 15px; color: var(--muted); text-align: center; }
-.site-footer { display: flex; justify-content: space-between; padding: 24px clamp(24px, 9vw, 130px); border-top: 1px solid #ebe4db; color: #8d8174; font-size: 11px; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; padding: 24px clamp(24px, 9vw, 130px); border-top: 1px solid #ebe4db; color: #8d8174; font-size: 11px; }
 .site-footer span:first-child { color: #46382c; font-weight: 750; }
+.photo-credit-link { color: #74532c; font-weight: 700; }
+.photo-credits-page { max-width: 1000px; min-height: 65vh; margin: auto; padding: 56px 24px 80px; }
+.photo-credits-page h1 { margin: 0 0 14px; font-family: Georgia, serif; font-size: clamp(32px, 5vw, 48px); font-weight: 500; }
+.photo-credits-intro { max-width: 680px; color: var(--muted); line-height: 1.6; }
+.photo-credits-list { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.photo-credits-list li { padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); font-size: 13px; line-height: 1.7; }
+.photo-credits-list strong, .photo-credits-list span { display: block; }
+.photo-credits-list span { color: var(--muted); }
+.photo-credits-list a { color: #74532c; }
 .flash-stack { position: fixed; z-index: 10; top: 90px; right: 20px; max-width: 360px; }
 .flash { margin: 8px 0; padding: 13px 16px; border-radius: 8px; background: #fff; box-shadow: 0 8px 25px #0002; font-size: 13px; }
 .flash-success { border-left: 3px solid #3c925e; }

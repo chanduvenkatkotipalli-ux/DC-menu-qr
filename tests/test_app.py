@@ -71,7 +71,27 @@ class DigitalMenuTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Veg Fried Maggie", response.data)
         self.assertIn(b"Chicken Lollipop Biryani", response.data)
+        self.assertIn(b"/static/images/menu/soups/veg_manchow_soup.jpg", response.data)
         self.assertEqual(self.client.post("/").status_code, 405)
+
+    def test_photo_credits_are_public_and_list_the_image_license(self):
+        response = self.client.get("/photo-credits")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Photos provided by Wikimedia Commons", response.data)
+        self.assertIn(b"creativecommons.org/licenses/", response.data)
+
+    def test_paneer_65_without_a_verified_photo_uses_the_placeholder(self):
+        with self.app.app_context():
+            item = db.session.scalar(
+                db.select(FoodItem).where(FoodItem.seed_key == "starters-009")
+            )
+            item_id = item.id
+            self.assertNotIn(item.seed_key, self.app.config["MENU_IMAGE_CREDITS"])
+        response = self.client.get("/")
+        self.assertIn(f"/food-image/{item_id}.svg".encode(), response.data)
+        image_response = self.client.get(f"/food-image/{item_id}.svg")
+        self.assertEqual(image_response.status_code, 200)
+        self.assertEqual(image_response.mimetype, "image/svg+xml")
 
     def test_customer_cannot_open_admin_data_routes(self):
         response = self.client.get("/admin/items")

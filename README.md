@@ -8,7 +8,7 @@ A mobile-first public restaurant menu and a private Flask admin dashboard. Menu 
 - Private admin login, overview, menu item/category management, search and availability controls.
 - CSRF-protected admin forms and POST-only actions; Werkzeug password hashing and Flask-Login sessions.
 - Image upload, replacement and removal. Uploads are verified with Pillow, normalized to JPEG, and limited to 5 MB.
-- Distinct per-item image placeholders until restaurant photos are uploaded.
+- Reviewed, attributed Wikimedia Commons food photos where a suitable match is available; unmatched items use distinct branded placeholders.
 - A stable public menu URL encoded into an admin-viewable/downloadable QR code.
 - Idempotent menu seeding: rerunning the seed command adds missing seed rows without resetting existing edits.
 
@@ -100,7 +100,7 @@ The initial menu seed contains 133 food/drink rows. It follows the verified phot
 
 The default SQLite database is `backend/instance/dcfoods.sqlite3`. To use MySQL, install the chosen SQLAlchemy MySQL driver (for example `pymysql`) and set `DATABASE_URL` to a SQLAlchemy URL such as `mysql+pymysql://user:password@host/database`. Schema migration tooling is not configured in this initial version; use Alembic/Flask-Migrate before applying future production schema changes.
 
-Images are uploaded from the admin item editor. An item without a photo gets its own generated branded placeholder. Customers only receive read-only routes; every admin mutation requires a signed-in admin and a valid CSRF token.
+Some seeded menu items use reviewed illustrative food photos from Wikimedia Commons; the public photo-credits page lists each source and license. Items without a verified match use a generated branded placeholder. Images uploaded in the admin item editor override either default. Customers only receive read-only routes; every admin mutation requires a signed-in admin and a valid CSRF token.
 
 ## Validation
 

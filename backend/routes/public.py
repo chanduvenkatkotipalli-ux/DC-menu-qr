@@ -18,6 +18,15 @@ def menu():
     return render_template("menu.html", categories=categories)
 
 
+@public_bp.get("/photo-credits")
+def photo_credits():
+    credits = sorted(
+        current_app.config["MENU_IMAGE_CREDITS"].values(),
+        key=lambda credit: (credit["category"], credit["item"]),
+    )
+    return render_template("photo_credits.html", credits=credits)
+
+
 @public_bp.get("/food-image/<int:item_id>.svg")
 def placeholder_image(item_id):
     item = db.session.get(FoodItem, item_id)

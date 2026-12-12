@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import click
@@ -21,6 +22,9 @@ def create_app(config_object=Config):
     app.config.from_object(config_object)
     if not app.config.get("SECRET_KEY"):
         raise RuntimeError("Set SECRET_KEY in your .env file before starting DC Foods.")
+    image_credits_path = Path(app.static_folder) / "images" / "menu" / "credits.json"
+    with image_credits_path.open(encoding="utf-8") as image_credits_file:
+        app.config["MENU_IMAGE_CREDITS"] = json.load(image_credits_file)
     Path(app.config["INSTANCE_PATH"]).mkdir(parents=True, exist_ok=True)
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
 
@@ -43,6 +47,9 @@ def create_app(config_object=Config):
         def food_image_url(item):
             if item.image_filename:
                 return url_for("public.uploaded_image", filename=item.image_filename)
+            image_credit = app.config["MENU_IMAGE_CREDITS"].get(item.seed_key)
+            if image_credit:
+                return url_for("static", filename=image_credit["path"])
             return url_for("public.placeholder_image", item_id=item.id)
 
         return {

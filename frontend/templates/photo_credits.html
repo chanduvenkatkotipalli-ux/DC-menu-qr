@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Photo credits · {{ restaurant_name }}{% endblock %}
+{% block content %}
+<section class="photo-credits-page">
+  <p class="eyebrow">IMAGE SOURCES</p>
+  <h1>Photo credits</h1>
+  <p class="photo-credits-intro">
+    Menu photos are illustrative, licensed from Wikimedia Commons, and may not show
+    the exact dish or DC Foods' plating. Each creator and license is listed below.
+  </p>
+  <p class="photo-credits-intro">
+    <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Photos provided by Wikimedia Commons</a>
+  </p>
+  <ul class="photo-credits-list">
+    {% for credit in credits %}
+      <li>
+        <strong>{{ credit.category }} · {{ credit.item }}</strong>
+        <span>
+          <a href="{{ credit.source_url }}" target="_blank" rel="noopener noreferrer">{{ credit.title }}</a>
+          {% if credit.artist_url %} by <a href="{{ credit.artist_url }}" target="_blank" rel="noopener noreferrer">{{ credit.artist }}</a>
+          {% else %} by {{ credit.artist }}{% endif %}
+          · {% if credit.license_url %}<a href="{{ credit.license_url }}" target="_blank" rel="noopener noreferrer">{{ credit.license }}</a>{% else %}{{ credit.license }}{% endif %}
+          · {{ credit.changes }}
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
