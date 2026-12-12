@@ -61,7 +61,7 @@ requirements.txt
 
 Set `PUBLIC_MENU_URL` to the permanent public menu URL before downloading and printing the QR code. If it is unset, the app uses the current request URL, or `VERCEL_URL` on Vercel; a local development URL will not work for customers.
 
-The app uses `DATABASE_URL` when configured and otherwise uses SQLite. A local SQLite database persists in `backend/instance`. Vercel's `/tmp` filesystem is temporary, so without a persistent database the included seed menu is restored on cold starts. To retain custom menu data, configure a persistent PostgreSQL database. For Supabase, use its Session Pooler URI if the direct database host is unreachable; set `POSTGRES_DRIVER=pg8000` when using the pg8000 driver.
+The app uses `DATABASE_URL` locally when configured and otherwise uses SQLite. A local SQLite database persists in `backend/instance`. On Vercel, `DATABASE_URL` is intentionally ignored and the app uses the included seed menu in temporary SQLite under `/tmp`; it is restored on cold starts. Custom menu edits stored only in Supabase will not appear in this seed-only deployment. The Supabase database and its records are not changed or deleted.
 
 ## Menu and photos
 

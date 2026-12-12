@@ -119,11 +119,25 @@ class DeploymentConfigTests(unittest.TestCase):
     def test_postgres_urls_are_normalized_for_sqlalchemy(self):
         from unittest.mock import patch
 
-        with patch.dict("os.environ", {"DATABASE_URL": "postgres://user:pass@host/db"}, clear=False):
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgres://user:pass@host/db", "VERCEL": ""},
+            clear=False,
+        ):
             self.assertEqual(
                 _database_uri(),
                 "postgresql+psycopg://user:pass@host/db",
             )
+
+    def test_vercel_uses_seed_database_instead_of_remote_database(self):
+        from unittest.mock import patch
+
+        with patch.dict(
+            "os.environ",
+            {"DATABASE_URL": "postgres://user:pass@host/db", "VERCEL": "1"},
+            clear=False,
+        ):
+            self.assertIsNone(_database_uri())
 
     def test_vercel_public_url_falls_back_to_deployment_host(self):
         from unittest.mock import patch

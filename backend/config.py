@@ -13,6 +13,8 @@ def _environment_value(name):
 
 
 def _database_uri():
+    if _environment_value("VERCEL"):
+        return None
     database_url = _environment_value("DATABASE_URL")
     if not database_url:
         return None
