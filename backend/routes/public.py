@@ -1,5 +1,16 @@
 from html import escape
-from flask import Blueprint, Response, abort, current_app, render_template, send_from_directory
+from io import BytesIO
+
+import qrcode
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    current_app,
+    render_template,
+    send_file,
+    url_for,
+)
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
@@ -27,6 +38,21 @@ def photo_credits():
     return render_template("photo_credits.html", credits=credits)
 
 
+@public_bp.get("/qr")
+def qr_page():
+    return render_template("qr.html", menu_url=_menu_url())
+
+
+@public_bp.get("/qr/image")
+def qr_image():
+    return _make_qr_file(download=False)
+
+
+@public_bp.get("/qr/download")
+def download_qr_code():
+    return _make_qr_file(download=True)
+
+
 @public_bp.get("/food-image/<int:item_id>.svg")
 def placeholder_image(item_id):
     item = db.session.get(FoodItem, item_id)
@@ -51,6 +77,22 @@ def placeholder_image(item_id):
     return Response(svg, mimetype="image/svg+xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
-@public_bp.get("/uploads/<path:filename>")
-def uploaded_image(filename):
-    return send_from_directory(current_app.config["UPLOAD_FOLDER"], filename)
+def _menu_url():
+    return current_app.config["PUBLIC_MENU_URL"] or url_for("public.menu", _external=True)
+
+
+def _make_qr_file(download):
+    code = qrcode.QRCode(version=None, box_size=12, border=4)
+    code.add_data(_menu_url())
+    code.make(fit=True)
+    image = code.make_image(fill_color="#231b15", back_color="#fffaf2")
+    stream = BytesIO()
+    image.save(stream, format="PNG")
+    stream.seek(0)
+    return send_file(
+        stream,
+        mimetype="image/png",
+        as_attachment=download,
+        download_name="dc-foods-menu-qr.png" if download else None,
+        max_age=300,
+    )

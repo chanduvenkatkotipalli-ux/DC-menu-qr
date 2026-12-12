@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Menu QR code · DC Foods{% endblock %}
+{% block content %}
+<section class="qr-page">
+  <p class="eyebrow">ONE SCAN TO SOMETHING DELICIOUS</p>
+  <h1>Share the DC Foods menu.</h1>
+  <p class="qr-intro">Guests can scan this code with their phone camera to browse food and drinks by category.</p>
+  <div class="qr-layout">
+    <div class="qr-card">
+      <img src="{{ url_for('public.qr_image') }}" alt="QR code linking to the DC Foods menu">
+      <p class="qr-caption">SCAN · EXPLORE · ENJOY</p>
+    </div>
+    <div class="qr-info">
+      <h2>Ready to share.</h2>
+      <p>Print the downloaded code for tables, takeaway bags, or your storefront. It always opens the public menu.</p>
+      <div class="qr-url">{{ menu_url }}</div>
+      <a class="qr-download" href="{{ url_for('public.download_qr_code') }}">Download QR code</a>
+      {% if not config.PUBLIC_MENU_URL %}
+        <p class="qr-hint">Before printing, set <code>PUBLIC_MENU_URL</code> to your permanent public website address. A local development address will not work for customers.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
