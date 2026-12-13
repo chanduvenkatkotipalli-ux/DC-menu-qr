@@ -55,9 +55,20 @@ class DigitalMenuTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Photos provided by Wikimedia Commons", response.data)
         self.assertIn(b"creativecommons.org/licenses/", response.data)
+        self.assertIn(b"Usage rights not specified", response.data)
+        self.assertIn(b"DC Foods", response.data)
+
+    def test_supplied_menu_photos_are_served_for_the_matching_items(self):
+        with self.app.app_context():
+            for seed_key in ("biryanis-012", "sandwich-009", "maggies-004"):
+                with self.subTest(seed_key=seed_key):
+                    image = self.app.config["MENU_IMAGE_CREDITS"][seed_key]
+                    response = self.client.get(f"/static/{image['path']}")
+                    self.assertEqual(response.status_code, 200)
+                    response.close()
 
     def test_items_without_a_people_free_photo_use_the_placeholder(self):
-        seed_keys = ("starters-009", "milk-shakes-008")
+        seed_keys = ("pastas-003", "pastas-006")
         with self.app.app_context():
             item_ids = {}
             for seed_key in seed_keys:

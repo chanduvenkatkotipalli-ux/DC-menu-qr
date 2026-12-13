@@ -6,7 +6,7 @@ A mobile-first, read-only restaurant menu. Customers can browse dishes by catego
 
 - Category navigation and search across the menu.
 - Menu items, prices in INR, dietary labels, and availability.
-- Reviewed, attributed Wikimedia Commons food photos where a suitable match is available; unmatched items use generated food-themed placeholders.
+- Restaurant-provided and reviewed, attributed Wikimedia Commons food photos where a suitable match is available; unmatched items use generated food-themed placeholders.
 - Public QR page at `/qr`, with a downloadable PNG that points to the menu.
 - SQLAlchemy-backed menu data, seeded from the included 133-item menu.
 
@@ -65,7 +65,7 @@ The app uses `DATABASE_URL` locally when configured and otherwise uses SQLite. A
 
 ## Menu and photos
 
-The included seed contains 133 food and drink items. It inserts missing seed rows without replacing existing menu values. Some items use reviewed illustrative photos; the public photo-credits page lists their sources and licenses. Items without a verified match use generated placeholders.
+The included seed contains 133 food and drink items. It inserts missing seed rows without replacing existing menu values. Restaurant-provided and reviewed Wikimedia Commons photos are mapped to matching items; the public photo-credits page identifies their sources and any known licenses. Items without a matching photo use generated placeholders.
 
 ## Validation
 
