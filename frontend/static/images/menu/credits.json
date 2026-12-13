@@ -1510,5 +1510,29 @@
     "license": "Usage rights not specified",
     "license_url": "",
     "changes": "Image supplied for use in the DC Foods menu."
+  },
+  "maggies-001": {
+    "path": "images/menu/maggies/veg_fried_maggie_provided.jpg",
+    "category": "Maggies",
+    "item": "Veg Fried Maggie",
+    "title": "veg fried maggi.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
+  },
+  "maggies-003": {
+    "path": "images/menu/maggies/chicken_fried_maggie_provided.jpg",
+    "category": "Maggies",
+    "item": "Chicken Fried Maggie",
+    "title": "chicken fried maggi.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   }
 }

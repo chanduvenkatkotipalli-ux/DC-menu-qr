@@ -60,7 +60,13 @@ class DigitalMenuTests(unittest.TestCase):
 
     def test_supplied_menu_photos_are_served_for_the_matching_items(self):
         with self.app.app_context():
-            for seed_key in ("biryanis-012", "sandwich-009", "maggies-004"):
+            for seed_key in (
+                "biryanis-012",
+                "sandwich-009",
+                "maggies-001",
+                "maggies-003",
+                "maggies-004",
+            ):
                 with self.subTest(seed_key=seed_key):
                     image = self.app.config["MENU_IMAGE_CREDITS"][seed_key]
                     response = self.client.get(f"/static/{image['path']}")
