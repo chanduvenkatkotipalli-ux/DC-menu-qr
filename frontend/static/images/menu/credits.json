@@ -276,16 +276,16 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "starters-010": {
-    "path": "images/menu/starters/chilli_paneer.jpg",
+    "path": "images/menu/starters/chilli_paneer_provided.jpg",
     "category": "Starters",
     "item": "Chilli Paneer",
-    "title": "Home made Paneer Chilli.jpg",
-    "artist": "Medhi jyoti",
-    "artist_url": "https://commons.wikimedia.org/wiki/User:Medhi_jyoti",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Home_made_Paneer_Chilli.jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "chilli panner.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "starters-011": {
     "path": "images/menu/starters/crispy_baby_corn.jpg",
@@ -552,16 +552,16 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "pizzas-007": {
-    "path": "images/menu/pizzas/paneer_tikka_pizza.jpg",
+    "path": "images/menu/pizzas/paneer_tikka_pizza_provided.jpg",
     "category": "Pizzas",
     "item": "Paneer Tikka Pizza",
-    "title": "Paneer Tikka Pizza.jpg",
-    "artist": "Gaurav Dhwaj Khadka",
-    "artist_url": "https://commons.wikimedia.org/wiki/User:Gaurav_Dhwaj_Khadka",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Paneer_Tikka_Pizza.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "paneer thikka pizza.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "pizzas-010": {
     "path": "images/menu/pizzas/chicken_masala_pizza.jpg",
