@@ -70,7 +70,9 @@ button, input { font: inherit; }
 .food-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #38281910; }
 .food-image-wrap { position: relative; height: 164px; overflow: hidden; background: #e9dfd0; }
 .food-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.food-image--contain { object-fit: contain; object-position: center; }
 .food-card:hover .food-image { transform: scale(1.035); }
+.food-card:hover .food-image--contain { transform: none; }
 .diet-mark { position: absolute; top: 11px; left: 11px; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 4px; background: white; box-shadow: 0 2px 6px #0002; }
 .diet-mark::after { width: 8px; height: 8px; content: ""; border: 1px solid currentColor; border-radius: 50%; }
 .diet-veg { color: #318453; }

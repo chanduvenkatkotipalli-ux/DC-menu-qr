@@ -57,7 +57,7 @@
             {% for item in visible_items %}
               <article class="food-card" data-name="{{ item.name|lower }}" data-category="{{ category.id }}">
                 <div class="food-image-wrap">
-                  <img class="food-image" src="{{ food_image_url(item) }}" alt="{{ item.name }}" loading="lazy">
+                  <img class="food-image{% if item.seed_key == 'noodles-003' %} food-image--contain{% endif %}" src="{{ food_image_url(item) }}" alt="{{ item.name }}" loading="lazy">
                   {% if item.dietary_type %}
                     <span class="diet-mark diet-{{ item.dietary_type }}" title="{{ 'Vegetarian' if item.dietary_type == 'veg' else 'Non-vegetarian' }}" aria-label="{{ 'Vegetarian' if item.dietary_type == 'veg' else 'Non-vegetarian' }}"></span>
                   {% endif %}

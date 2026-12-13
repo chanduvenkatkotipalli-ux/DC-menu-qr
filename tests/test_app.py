@@ -46,6 +46,7 @@ class DigitalMenuTests(unittest.TestCase):
         self.assertIn(b"Veg Fried Maggie", response.data)
         self.assertIn(b"Chicken Lollipop Biryani", response.data)
         self.assertIn(b"/static/images/menu/soups/veg_manchow_soup.jpg", response.data)
+        self.assertIn(b'class="food-image food-image--contain"', response.data)
         self.assertIn(b"Menu QR", response.data)
         self.assertIn(b"Maggies", response.data)
         self.assertEqual(self.client.post("/").status_code, 405)
@@ -62,6 +63,13 @@ class DigitalMenuTests(unittest.TestCase):
         with self.app.app_context():
             for seed_key in (
                 "biryanis-012",
+                "biryanis-006",
+                "biryanis-007",
+                "biryanis-008",
+                "biryanis-010",
+                "noodles-003",
+                "fried-rice-008",
+                "fried-rice-012",
                 "sandwich-009",
                 "maggies-001",
                 "maggies-003",

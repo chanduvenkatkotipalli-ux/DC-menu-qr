@@ -60,40 +60,40 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "biryanis-006": {
-    "path": "images/menu/biryanis/fry_piece_biryani.jpg",
+    "path": "images/menu/biryanis/fry_piece_biryani_provided.jpg",
     "category": "Biryanis",
     "item": "Fry Piece Biryani (Half)",
-    "title": "Chicken fry piece mandi.jpg",
-    "artist": "E.Prabha",
-    "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:E.Prabha&action=edit&redlink=1",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_fry_piece_mandi.jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "fry piece biryani half.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "biryanis-007": {
-    "path": "images/menu/biryanis/fry_piece_biryani.jpg",
+    "path": "images/menu/biryanis/fry_piece_biryani_provided.jpg",
     "category": "Biryanis",
     "item": "Fry Piece Biryani (Full)",
-    "title": "Chicken fry piece mandi.jpg",
-    "artist": "E.Prabha",
-    "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:E.Prabha&action=edit&redlink=1",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_fry_piece_mandi.jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "fry piece biryani half.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "biryanis-008": {
-    "path": "images/menu/biryanis/chicken_joint_biryani.jpg",
+    "path": "images/menu/biryanis/chicken_joint_biryani_provided.jpg",
     "category": "Biryanis",
     "item": "Chicken Joint Biryani",
-    "title": "Hyderabadi Biryani.jpg",
-    "artist": "jennn",
-    "artist_url": "https://www.flickr.com/people/34173449@N00",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Biryani.jpg",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "chicken joint biryani.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "biryanis-009": {
     "path": "images/menu/biryanis/chicken_lollipop_biryani.jpg",
@@ -108,16 +108,16 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "biryanis-010": {
-    "path": "images/menu/biryanis/chicken_pot_biryani.jpg",
+    "path": "images/menu/biryanis/chicken_pot_biryani_provided.jpg",
     "category": "Biryanis",
     "item": "Chicken Pot Biryani",
-    "title": "Murg Dhum Biriyani cooked in mud pots3.jpg",
-    "artist": "JNivas",
-    "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:Jnivas&action=edit&redlink=1",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Murg_Dhum_Biriyani_cooked_in_mud_pots3.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "chicken pot biryani.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "fried-rice-007": {
     "path": "images/menu/fried_rice/curd_rice.jpg",
@@ -132,28 +132,28 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "fried-rice-008": {
-    "path": "images/menu/fried_rice/egg_fried_rice.jpg",
+    "path": "images/menu/fried_rice/egg_fried_rice_provided.jpg",
     "category": "Fried Rice",
     "item": "Egg Fried Rice",
-    "title": "Fried rice with egg.jpg",
-    "artist": "ProjectManhattan",
-    "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:ProjectManhattan&action=edit&redlink=1",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_egg.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "egg fried rice.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "fried-rice-012": {
-    "path": "images/menu/fried_rice/dc_special_chicken_fried_rice.jpg",
+    "path": "images/menu/fried_rice/dcs_special_chicken_fried_rice_provided.jpg",
     "category": "Fried Rice",
     "item": "DCS Special Chicken Fried Rice",
-    "title": "Fried rice in home.jpg",
-    "artist": "Peachyeung316",
-    "artist_url": "https://commons.wikimedia.org/wiki/User:Peachyeung316",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Fried_rice_in_home.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "DC special chicken fried rice.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "sandwich-006": {
     "path": "images/menu/sandwiches/egg_sandwich.jpg",
@@ -420,16 +420,16 @@
     "changes": "Resized and converted to JPEG for display."
   },
   "noodles-003": {
-    "path": "images/menu/noodles/veg_manchurian_noodles.jpg",
+    "path": "images/menu/noodles/veg_manchurian_noodles_provided.jpg",
     "category": "Noodles",
     "item": "Veg Manchurian Noodles",
-    "title": "Hakka Noodles, Veg Manchurian PK009.jpg",
-    "artist": "PallaviKhale",
-    "artist_url": "https://commons.wikimedia.org/w/index.php?title=User:PallaviKhale&action=edit&redlink=1",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hakka_Noodles,_Veg_Manchurian_PK009.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "changes": "Resized and converted to JPEG for display."
+    "title": "veg manchurian noodles.jpg",
+    "artist": "DC Foods",
+    "artist_url": "",
+    "source_url": "",
+    "license": "Usage rights not specified",
+    "license_url": "",
+    "changes": "Image supplied for use in the DC Foods menu."
   },
   "noodles-004": {
     "path": "images/menu/noodles/paneer_noodles.jpg",
