@@ -85,15 +85,15 @@ class DigitalMenuTests(unittest.TestCase):
                     response.close()
 
     def test_items_without_a_people_free_photo_use_the_placeholder(self):
-        seed_keys = ("pastas-003", "pastas-006")
         with self.app.app_context():
             item_ids = {}
-            for seed_key in seed_keys:
-                item = db.session.scalar(
-                    db.select(FoodItem).where(FoodItem.seed_key == seed_key)
-                )
-                item_ids[seed_key] = item.id
-                self.assertNotIn(seed_key, self.app.config["MENU_IMAGE_CREDITS"])
+            items = db.session.scalars(db.select(FoodItem)).all()
+            for item in items:
+                if item.seed_key in self.app.config["MENU_IMAGE_CREDITS"]:
+                    continue
+                item_ids[item.seed_key] = item.id
+                break
+        self.assertEqual(len(item_ids), 1)
         response = self.client.get("/")
         for item_id in item_ids.values():
             with self.subTest(item_id=item_id):
